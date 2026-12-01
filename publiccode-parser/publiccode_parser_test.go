@@ -61,11 +61,11 @@ func TestRunExitCodes(t *testing.T) {
 	}
 }
 
-func TestRunValidFileIsSilent(t *testing.T) {
+func TestRunValidFileReportsSuccess(t *testing.T) {
 	_, stdout, stderr := runCLI(t, "-no-external-checks", validFile)
 
-	if stdout != "" {
-		t.Errorf("expected no output on stdout, got %q", stdout)
+	if stdout != "Validation passed.\n" {
+		t.Errorf("expected a success message on stdout, got %q", stdout)
 	}
 
 	if stderr != "" {

@@ -139,6 +139,8 @@ func run(args []string, stdout, stderr io.Writer) int {
 
 	if parseErr != nil {
 		fmt.Fprintln(stdout, parseErr)
+	} else {
+		fmt.Fprintln(stdout, "Validation passed.")
 	}
 
 	if hasValidationErrors(parseErr) || (*warningsAsErrorsPtr && hasValidationWarnings(parseErr)) {
