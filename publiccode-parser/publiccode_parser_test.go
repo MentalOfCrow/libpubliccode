@@ -73,6 +73,14 @@ func TestRunValidFileReportsSuccess(t *testing.T) {
 	}
 }
 
+func TestRunFileWithWarningsDoesNotReportSuccess(t *testing.T) {
+	_, stdout, _ := runCLI(t, "-no-external-checks", warningFile)
+
+	if strings.Contains(stdout, "Validation passed.") {
+		t.Errorf("expected only the warnings on stdout, got %q", stdout)
+	}
+}
+
 func TestRunInvalidFileReportsOnStdout(t *testing.T) {
 	_, stdout, _ := runCLI(t, "-no-external-checks", invalidFile)
 
